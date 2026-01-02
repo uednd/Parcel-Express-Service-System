@@ -1,0 +1,79 @@
+@startuml 包裹快递服务系统协作图
+
+' 包结构说明:
+' - 主类: com.uednd.parcelpost.ParcelExpressSystem
+' - 模型类: com.uednd.parcelpost.model.*
+' - 显示类: com.uednd.parcelpost.ui.*
+
+skinparam backgroundColor white
+skinparam handwritten false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam roundCorner 10
+skinparam shadowing false
+
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+
+title Parcel_Express_Service_System - 协作图
+
+object "用户" as user
+object "ParcelExpressSystem\\n<package: com.uednd.parcelpost>" as main
+object "MenuDisplay\\n<package: com.uednd.parcelpost.ui>" as menu
+object "InputHandler\\n<package: com.uednd.parcelpost.ui>" as input
+object "PackageManager\\n<package: com.uednd.parcelpost.ui>" as manager
+object "PackageInfoDisplay\\n<package: com.uednd.parcelpost.ui>" as display
+object "Package\\n<package: com.uednd.parcelpost.model>" as package
+object "TwoDayPackage\\n<package: com.uednd.parcelpost.model>" as twoDay
+object "OvernightPackage\\n<package: com.uednd.parcelpost.model>" as overnight
+object "ParcelContact\\n<package: com.uednd.parcelpost.model>" as contact
+
+user -right-> main : "1: 启动系统"
+user -right-> main : "4: 选择菜单选项"
+
+main -down-> menu : "2: displayMainMenu()"
+main -down-> input : "5: getUserChoice(scanner)"
+main -down-> manager : "6: 根据选择调用对应方法"
+
+manager -right-> menu : "7: 显示相关菜单"
+manager -right-> input : "8: 获取用户输入"
+manager -down-> package : "12: 创建普通包裹"
+manager -down-> twoDay : "13: 创建隔日达包裹"
+manager -down-> overnight : "14: 创建隔夜达包裹"
+manager -left-> display : "15: printShippingOrderInfo()"
+
+input -down-> contact : "9: 创建联系人对象"
+
+package -left-> contact : "3: 关联发件人和收件人"
+twoDay -up-> package : "10: 继承"
+overnight -up-> package : "11: 继承"
+
+note bottom of manager
+  协作过程:
+  1. 用户启动系统
+  2. 系统显示主菜单
+  3. 用户选择操作
+  4. 系统根据选择执行相应功能
+  5. 创建、显示或管理包裹对象
+end note
+
+note right of contact
+  包结构图示:
+  com.uednd.parcelpost
+    ├── ParcelExpressSystem (主类)
+    ├── ui
+    │    ├── MenuDisplay
+    │    ├── InputHandler
+    │    ├── PackageManager
+    │    └── PackageInfoDisplay
+    └── model
+         ├── Package
+         ├── TwoDayPackage
+         ├── OvernightPackage
+         └── ParcelContact
+end note
+
+@enduml 
